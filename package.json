@@ -1,0 +1,41 @@
+{
+  "name": "blastradius",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BlastRadius: an org earthquake simulator for the Atlassian Teamwork Graph (simulation engine and Custom UI).",
+  "license": "MIT",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.ui.json",
+    "bench": "vitest run --config vitest.bench.config.mts",
+    "dev": "vite",
+    "build:ui": "vite build --mode studio && vite build --mode issue-panel && vite build --mode macro && node static/app/scripts/check-bundles.mjs",
+    "preview:ui": "node static/app/scripts/serve-built.mjs",
+    "test:ui": "npm run build:ui && playwright test",
+    "test:ui:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@forge/bridge": "^7.5.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/resolver": "^2.0.2"
+  }
+}

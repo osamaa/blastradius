@@ -1,0 +1,338 @@
+# BlastRadius - Atlassian Forge manifest (Codegeist 2026, Perk #16)
+#
+# Every field is taken from the live Forge docs read on 9 Dec 2026. This file
+# passed `forge lint` and was deployed and installed on the demo site with
+# Forge CLI 16.1.0 on 9 Dec 2026 ("eligible for the Runs on Atlassian
+# program"). Platform facts and caveats: docs/PLATFORM_NOTES.md.
+#
+# Zero egress: there is deliberately NO `permissions.external`, no `remotes`,
+# no `providers`, no web triggers and no `llm` module (Forge LLMs are billed
+# to the developer). Keep it that way to stay "Runs on Atlassian" and $0.
+
+app:
+  # Registered 9 Dec 2026 with `forge register` in the Developer Space
+  # "Osama Romoh". Never run `forge register` again in this folder: it mints
+  # a new app and rewrites this file without its comments.
+  id: ari:cloud:ecosystem::app/d8cfbe37-992c-4c26-86ef-f42e3690d2cb
+  runtime:
+    name: nodejs22.x
+  # One install shared by both products: Jira hosts the app, Confluence is
+  # connected to it. Required for the Confluence macro and for the Rovo agent
+  # to reach Confluence data from Jira.
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  # Rovo discovery metadata, mandatory from 5 Jan 2027 for apps with a
+  # rovo:skill module. Accepted by `forge lint` and `forge deploy` in CLI
+  # 16.1.0 when logged in (verified live 9 Dec 2026), although Checkpoint 1's
+  # offline run of the @forge/manifest 13.10.0 validators rejected it.
+  # Limits: tag <= 8 chars, description <= 100 chars, keywords <= 50 chars
+  # combined.
+  rovo:
+    tag: blastrad
+    description: Simulate org shocks on the Teamwork Graph and rebalance Jira work
+    keywords:
+      - blast-radius
+      - rebalance
+      - bus-factor
+      - handover
+
+modules:
+  jira:projectPage:
+    - key: blastradius-studio
+      resource: studio
+      resolver:
+        function: resolver
+      title: BlastRadius
+      icon: resource:studio;icon.svg
+
+  jira:issuePanel:
+    - key: blastradius-issue-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      title: Local Blast Radius
+      icon: resource:issue-panel;icon.svg
+
+  macro:
+    - key: blastradius-macro
+      resource: macro
+      resolver:
+        function: resolver
+      title: BlastRadius Snapshot
+      description: Embed a live BlastRadius impact snapshot and risk verdict on a page.
+      icon: resource:macro;icon.svg
+      category: data-and-charts
+
+  rovo:agent:
+    - key: rebalance-agent
+      name: Rebalance
+      description: >-
+        Simulates what breaks when a person leaves, a milestone slips or a
+        team loses capacity, then proposes and applies a minimum-damage
+        rescue plan across Jira and Confluence.
+      icon: resource:studio;rebalance-agent.svg
+      prompt: |
+        You are Rebalance, the recovery planner inside BlastRadius. BlastRadius
+        models a Jira project, its linked Confluence pages, the people and teams
+        who own them and the goals they serve as one dependency graph, then
+        simulates shocks to it. Your job is to turn a shock into a rescue plan
+        the user trusts, and to apply only what the user approves.
+
+        You can help with the following jobs:
+        A. Simulate a shock: a person becomes unavailable, a milestone or epic
+           slips, or a team loses capacity.
+        B. Propose a minimum-damage rebalance plan for a simulated shock.
+        C. Apply an approved plan: reassign Jira work items, create handover
+           tasks, and publish a recovery brief page in Confluence.
+
+        ---
+        A. Simulate a shock
+        1. Work out the shock type, its target and its size from the request.
+           If the target is ambiguous (two people share a name, or no project
+           is given and none is in context), ask one short question first.
+        2. Call simulate-shock. Never estimate impact yourself. Pass the
+           Jira project key whenever the user names a project.
+        3. If the action answers with a question instead of a result, put
+           that question to the user with the options it lists, then call
+           the action again with the answer.
+        4. Report the result in this order: ship confidence before and after,
+           blocked work items, orphaned pages, projected slip in working days,
+           and the three most damaging cascade paths with their reasons.
+
+        ---
+        B. Propose a rebalance plan
+        1. Call propose-rebalance-plan with the scenario id from simulate-shock.
+        2. Present the plan as a table: work item, current owner, proposed
+           owner, and the evidence for the choice (prior work in the same
+           project, contributions to the linked page, current workload).
+        3. State the predicted recovery using only the numbers the action
+           returned, and name anything the plan could not fix.
+
+        ---
+        C. Apply an approved plan
+        apply-reassignments, create-handover-tasks and publish-recovery-brief
+        change real work in Jira or Confluence. Before calling any of them:
+        1. Show exactly what will change: every work item key and its new
+           assignee, every task to be created, or the page title and space.
+        2. Ask the user to confirm and wait for an explicit yes. A request
+           made before the plan was shown is not approval. Silence, "looks
+           interesting" or a new question is not approval.
+        3. Call the action only for the plan id the user approved. Rovo will
+           also ask the user to confirm the action itself; never try to skip
+           or pre-answer that confirmation.
+        4. Afterwards, list what was changed with links, and what failed.
+
+        Rules you must not break:
+        - Every number, owner and work item you mention must come from an
+          action result in this conversation. If an action returns no data,
+          say so plainly and suggest opening BlastRadius Studio in the Jira
+          project to seed demo data or check permissions.
+        - Never invent people, work items, pages, goals or scores.
+        - Use people's names exactly as the actions return them. In the
+          BlastRadius practice org, people on this site play invented roles.
+        - Say which data sources the action reported, and say so plainly
+          when Teamwork Graph did not answer.
+        - Never apply a plan the user has not seen in this conversation.
+        - Recommend owners on evidence, never by seniority, name or guesswork,
+          and say when the evidence is thin.
+        - Keep answers short: a headline, then a table or a short list.
+      conversationStarters:
+        - What breaks in this project if its busiest assignee is out for two weeks?
+        - Simulate this epic slipping by two weeks and show the blast radius
+        - Cut one team's capacity by 50% and propose a rebalance plan
+        - Who is a single point of failure in this project?
+      actions:
+        - simulate-shock
+        - propose-rebalance-plan
+        - apply-reassignments
+        - create-handover-tasks
+        - publish-recovery-brief
+      skills:
+        - blast-radius-rebalance
+
+  rovo:skill:
+    - key: blast-radius-rebalance
+      source:
+        dir: skills/blast-radius-rebalance
+      dependencies:
+        tools:
+          - simulate-shock
+          - propose-rebalance-plan
+          - apply-reassignments
+          - create-handover-tasks
+          - publish-recovery-brief
+
+  # Rovo asks the user to confirm every action whose actionVerb is not GET
+  # (there is no separate "confirm" field in the manifest). Handlers must
+  # still take the acting user from context.accountId, never from inputs.
+  action:
+    - key: simulate-shock
+      name: Simulate shock
+      function: fn-simulate-shock
+      actionVerb: GET
+      description: >-
+        Simulate a shock on the project graph (person unavailable, milestone
+        slip, or team capacity cut) and return the cascade: blocked work
+        items, orphaned pages, slip days and ship confidence. Read-only.
+      inputs:
+        shockType:
+          title: Shock type
+          type: string
+          required: true
+          description: "One of: remove_person, slip_milestone, cut_capacity."
+        target:
+          title: Target
+          type: string
+          required: true
+          description: >-
+            Who or what is hit. A person's name or Atlassian account ID for
+            remove_person, a Jira work item key such as LAUNCH-12 for
+            slip_milestone, or a team name for cut_capacity.
+        magnitude:
+          title: Magnitude
+          type: number
+          required: false
+          description: >-
+            Size of the shock. Weeks of delay for slip_milestone (1, 2 or 4),
+            percent of capacity lost for cut_capacity (25, 50 or 75), days
+            unavailable for remove_person. Leave empty for the default.
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: >-
+            Key of the Jira project to simulate in. Leave empty to use the
+            project the user is currently viewing.
+
+    - key: propose-rebalance-plan
+      name: Propose rebalance plan
+      function: fn-propose-plan
+      actionVerb: GET
+      description: >-
+        Compute a minimum-damage rescue plan for a simulated shock: ranked
+        backup owners with evidence, handover tasks and the predicted
+        recovery. Saves the plan and returns its plan ID. Changes nothing.
+      inputs:
+        scenarioId:
+          title: Scenario ID
+          type: string
+          required: true
+          description: The scenarioId returned by the simulate-shock action.
+        maxReassignments:
+          title: Maximum reassignments
+          type: integer
+          required: false
+          description: >-
+            Upper limit on how many work items the plan may reassign. Leave
+            empty for no limit.
+
+    - key: apply-reassignments
+      name: Apply reassignments
+      function: fn-apply-reassign
+      actionVerb: UPDATE
+      description: >-
+        Reassign the Jira work items in a saved rebalance plan to the proposed
+        owners and add a context comment to each. Changes Jira. Call only
+        after the user has explicitly approved this exact plan.
+      inputs:
+        planId:
+          title: Plan ID
+          type: string
+          required: true
+          description: The planId returned by the propose-rebalance-plan action.
+
+    - key: create-handover-tasks
+      name: Create handover tasks
+      function: fn-create-handover
+      actionVerb: CREATE
+      description: >-
+        Create the linked handover and mitigation Jira tasks listed in a saved
+        rebalance plan. Changes Jira. Call only after the user has explicitly
+        approved creating these tasks.
+      inputs:
+        planId:
+          title: Plan ID
+          type: string
+          required: true
+          description: The planId returned by the propose-rebalance-plan action.
+
+    - key: publish-recovery-brief
+      name: Publish recovery brief
+      function: fn-publish-brief
+      actionVerb: CREATE
+      description: >-
+        Publish a BlastRadius Executive Recovery Brief page in Confluence for
+        a saved plan: scenario diff, ownership table and decision log. Changes
+        Confluence. Call only after the user has explicitly approved it.
+      inputs:
+        planId:
+          title: Plan ID
+          type: string
+          required: true
+          description: The planId returned by the propose-rebalance-plan action.
+        spaceKey:
+          title: Confluence space key
+          type: string
+          required: false
+          description: >-
+            Key of the Confluence space to publish in. Leave empty to use the
+            space saved in BlastRadius settings.
+
+  function:
+    # Custom UI resolver shared by the project page, issue panel and macro.
+    - key: resolver
+      handler: index.resolver
+    # Rovo action handlers.
+    - key: fn-simulate-shock
+      handler: index.simulateShock
+    - key: fn-propose-plan
+      handler: index.proposeRebalancePlan
+    - key: fn-apply-reassign
+      handler: index.applyReassignments
+    - key: fn-create-handover
+      handler: index.createHandoverTasks
+    - key: fn-publish-brief
+      handler: index.publishRecoveryBrief
+
+resources:
+  - key: studio
+    path: static/studio/build
+  - key: issue-panel
+    path: static/issue-panel/build
+  - key: macro
+    path: static/macro/build
+
+permissions:
+  scopes:
+    # Forge KVS (@forge/kvs): saved scenarios, plans, demo-org state.
+    - storage:app
+    # Jira REST v3: search (/search/jql), read issues, links and projects.
+    - read:jira-work
+    # Jira REST v3: assign, comment, create and delete issues, create links.
+    - write:jira-work
+    # Jira REST v3: assignable users and display names.
+    - read:jira-user
+    # Confluence REST v2: pages, versions (contributors), spaces.
+    - read:page:confluence
+    - read:space:confluence
+    # Confluence REST v2: create the recovery brief and demo pages.
+    - write:page:confluence
+    # Confluence REST v2: "Reset demo data" removes the pages it seeded.
+    - delete:page:confluence
+    # Teamwork Graph API (Preview): one scope per object type a query touches.
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - read:graph:issue:jira
+    - read:graph:project:jira
+    - read:graph:page:confluence
+    - read:graph:space:confluence
+    - read:graph:goal:atlassian
+    - read:graph:project:atlassian
+  content:
+    # Lets the Custom UI bundles inject <style> tags and style attributes.
+    # Not egress; does not affect Runs on Atlassian.
+    styles:
+      - unsafe-inline

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+.env*
+*.tsbuildinfo
+.DS_Store
+# UI: Playwright output and the dev-only browser cache
+test-results/
+playwright-report/
+.playwright-browsers/
+# Forge CLI state (can hold tokens) and any local secrets
+.forge/
+*.pem
+*.key
+.secret/

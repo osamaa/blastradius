@@ -1,0 +1,13 @@
+{
+  "measuredAt": "2026-12-12T05:41:29.279Z",
+  "environment": "Playwright Chromium headless shell, software rendering, 1920 x 1080, device scale factor 1",
+  "scenario": "Lose the launch lead on the Quillpond demo org (46 nodes, 130 edges), full three-wave playback",
+  "framesPerSecond": 58.8,
+  "playbackSeconds": 5.7,
+  "p95FrameMs": 16.8,
+  "worstFrameMs": 66.7,
+  "framesOver34Ms": 1,
+  "canvasDrawMeanMs": 1.56,
+  "canvasDrawMaxMs": 11.5,
+  "canvasFramesDrawn": 324
+}

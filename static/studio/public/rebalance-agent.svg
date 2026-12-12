@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Rebalance">
+  <rect width="32" height="32" rx="8" fill="#1f8a4c"/>
+  <path d="M16 7.5v17" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M8 12.5 24 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M5.2 18.2 8 12.5l2.8 5.7a3 3 0 0 1-5.6 0ZM21.2 15.7 24 10l2.8 5.7a3 3 0 0 1-5.6 0Z" fill="#fff"/>
+  <path d="M11.5 24.5h9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

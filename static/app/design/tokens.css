@@ -1,0 +1,230 @@
+/*
+ * BlastRadius design tokens.
+ *
+ * Inside Jira and Confluence, `view.theme.enable()` makes the host inject the
+ * Atlassian design tokens (`--ds-*`) and set `data-color-mode` on <html>. Every
+ * token below reads the Atlassian token first, so the app follows the host's
+ * light / dark theme. Outside Forge (local preview, tests) the `--fb-*`
+ * fallbacks apply; they are tuned to sit close to the Atlassian palette and to
+ * pass WCAG AA on their own surfaces.
+ *
+ * Two families are NOT inherited from the host on purpose: the shockwave
+ * colours (crimson, amber, yellow) and the node-kind colours. They are the
+ * product's own vocabulary and must stay the same on every site.
+ */
+
+@import '@fontsource-variable/inter/wght.css';
+
+:root {
+  color-scheme: light;
+
+  --fb-surface: #ffffff;
+  --fb-surface-sunken: #f5f6f8;
+  --fb-surface-raised: #ffffff;
+  --fb-surface-overlay: #ffffff;
+  --fb-surface-hovered: #f0f1f4;
+  --fb-text: #1c2230;
+  --fb-text-subtle: #454f5f;
+  --fb-text-subtlest: #626c7c;
+  --fb-text-inverse: #ffffff;
+  --fb-border: #dcdfe5;
+  --fb-border-bold: #8a93a2;
+  --fb-neutral: #eef0f3;
+  --fb-neutral-hovered: #e2e5ea;
+  --fb-neutral-pressed: #d3d7de;
+  --fb-brand: #1558bc;
+  --fb-brand-hovered: #0f4698;
+  --fb-brand-subtle: #e8f1fe;
+  --fb-link: #1558bc;
+  --fb-focus: #2f7bf0;
+  --fb-danger: #ae2e24;
+  --fb-danger-bold: #c9372c;
+  --fb-danger-subtle: #ffeceb;
+  --fb-warning: #8c4a00;
+  --fb-warning-bold: #f5b400;
+  --fb-warning-subtle: #fff5d6;
+  --fb-success: #2f6b25;
+  --fb-success-bold: #2f8a3c;
+  --fb-success-subtle: #e6f7e4;
+  --fb-discovery: #6e3aa8;
+  --fb-discovery-subtle: #f4ecfd;
+  --fb-info: #1558bc;
+  --fb-info-subtle: #e8f1fe;
+  --fb-blanket: rgba(16, 22, 34, 0.48);
+  --fb-shadow-raised: 0 1px 1px rgba(16, 22, 34, 0.1), 0 0 1px rgba(16, 22, 34, 0.18);
+  --fb-shadow-overlay: 0 12px 28px rgba(16, 22, 34, 0.18), 0 0 1px rgba(16, 22, 34, 0.24);
+
+  /* Shockwave vocabulary (fixed). `-ink` is the readable text/stroke version on the current surface. */
+  --br-wave-0: #7a1022;
+  --br-wave-1: #d81e3f;
+  --br-wave-2: #f08a00;
+  --br-wave-3: #f2c200;
+  --br-wave-1-ink: #b5122f;
+  --br-wave-2-ink: #9a5200;
+  --br-wave-3-ink: #7a5c00;
+  --br-wave-1-soft: #fde8ec;
+  --br-wave-2-soft: #fff0d9;
+  --br-wave-3-soft: #fff7cc;
+  --br-heal: #1f8a4c;
+  --br-heal-ink: #17703c;
+  --br-heal-soft: #e3f6ea;
+
+  /* Node kinds (fixed). Kept away from red / amber / yellow, which belong to the waves. */
+  --br-kind-person: #1f6fe0;
+  --br-kind-team: #0f8a8f;
+  --br-kind-epic: #7b46c7;
+  --br-kind-issue: #5a6679;
+  --br-kind-doc: #b8437f;
+  --br-kind-goal: #2c8a3a;
+
+  --br-canvas: #f3f4f7;
+  --br-canvas-grid: rgba(28, 34, 48, 0.09);
+  --br-edge: rgba(52, 62, 82, 0.34);
+  --br-edge-strong: rgba(52, 62, 82, 0.62);
+  --br-node-fill: #ffffff;
+  --br-label-halo: rgba(243, 244, 247, 0.92);
+}
+
+html[data-color-mode='dark'] {
+  color-scheme: dark;
+
+  --fb-surface: #1d1f23;
+  --fb-surface-sunken: #15171a;
+  --fb-surface-raised: #24272c;
+  --fb-surface-overlay: #2a2d33;
+  --fb-surface-hovered: #2c3037;
+  --fb-text: #e3e6eb;
+  --fb-text-subtle: #b3b9c4;
+  --fb-text-subtlest: #949ba8;
+  --fb-text-inverse: #15171a;
+  --fb-border: #363a42;
+  --fb-border-bold: #7b8391;
+  --fb-neutral: #2b2f36;
+  --fb-neutral-hovered: #353a42;
+  --fb-neutral-pressed: #40464f;
+  --fb-brand: #6ea4f4;
+  --fb-brand-hovered: #8db8f7;
+  --fb-brand-subtle: #1b2c47;
+  --fb-link: #7fb0f7;
+  --fb-focus: #7fb0f7;
+  --fb-danger: #ff9b93;
+  --fb-danger-bold: #f2675c;
+  --fb-danger-subtle: #40211f;
+  --fb-warning: #f8c84a;
+  --fb-warning-bold: #f5b400;
+  --fb-warning-subtle: #3a2d14;
+  --fb-success: #8fd68a;
+  --fb-success-bold: #5fbf68;
+  --fb-success-subtle: #1e3222;
+  --fb-discovery: #cfa4f7;
+  --fb-discovery-subtle: #32243f;
+  --fb-info: #8fb8f6;
+  --fb-info-subtle: #1b2c47;
+  --fb-blanket: rgba(5, 7, 10, 0.64);
+  --fb-shadow-raised: 0 1px 1px rgba(0, 0, 0, 0.5), 0 0 1px rgba(0, 0, 0, 0.5);
+  --fb-shadow-overlay: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --br-wave-0: #ff8fa3;
+  --br-wave-1: #ff4d6a;
+  --br-wave-2: #ffa62b;
+  --br-wave-3: #ffe04a;
+  --br-wave-1-ink: #ff8296;
+  --br-wave-2-ink: #ffb957;
+  --br-wave-3-ink: #ffe566;
+  --br-wave-1-soft: #45161f;
+  --br-wave-2-soft: #40290c;
+  --br-wave-3-soft: #3a3210;
+  --br-heal: #4fd08a;
+  --br-heal-ink: #6fdba0;
+  --br-heal-soft: #15321f;
+
+  --br-kind-person: #6aa5f8;
+  --br-kind-team: #4fc4c9;
+  --br-kind-epic: #b78df2;
+  --br-kind-issue: #9aa5b8;
+  --br-kind-doc: #ee86bb;
+  --br-kind-goal: #6fcf7c;
+
+  --br-canvas: #121417;
+  --br-canvas-grid: rgba(227, 230, 235, 0.08);
+  --br-edge: rgba(190, 198, 212, 0.26);
+  --br-edge-strong: rgba(214, 220, 232, 0.6);
+  --br-node-fill: #1d1f23;
+  --br-label-halo: rgba(18, 20, 23, 0.9);
+}
+
+:root {
+  --br-surface: var(--ds-surface, var(--fb-surface));
+  --br-surface-sunken: var(--ds-surface-sunken, var(--fb-surface-sunken));
+  --br-surface-raised: var(--ds-surface-raised, var(--fb-surface-raised));
+  --br-surface-overlay: var(--ds-surface-overlay, var(--fb-surface-overlay));
+  --br-surface-hovered: var(--ds-surface-hovered, var(--fb-surface-hovered));
+  --br-text: var(--ds-text, var(--fb-text));
+  --br-text-subtle: var(--ds-text-subtle, var(--fb-text-subtle));
+  --br-text-subtlest: var(--ds-text-subtlest, var(--fb-text-subtlest));
+  --br-text-inverse: var(--ds-text-inverse, var(--fb-text-inverse));
+  --br-border: var(--ds-border, var(--fb-border));
+  --br-border-bold: var(--ds-border-bold, var(--fb-border-bold));
+  --br-neutral: var(--ds-background-neutral, var(--fb-neutral));
+  --br-neutral-hovered: var(--ds-background-neutral-hovered, var(--fb-neutral-hovered));
+  --br-neutral-pressed: var(--ds-background-neutral-pressed, var(--fb-neutral-pressed));
+  --br-brand: var(--ds-background-brand-bold, var(--fb-brand));
+  --br-brand-hovered: var(--ds-background-brand-bold-hovered, var(--fb-brand-hovered));
+  --br-brand-subtle: var(--ds-background-selected, var(--fb-brand-subtle));
+  --br-brand-text: var(--ds-text-selected, var(--fb-link));
+  --br-link: var(--ds-link, var(--fb-link));
+  --br-focus: var(--ds-border-focused, var(--fb-focus));
+  --br-danger: var(--ds-text-danger, var(--fb-danger));
+  --br-danger-bold: var(--ds-background-danger-bold, var(--fb-danger-bold));
+  --br-danger-subtle: var(--ds-background-danger, var(--fb-danger-subtle));
+  --br-warning: var(--ds-text-warning, var(--fb-warning));
+  --br-warning-bold: var(--ds-background-warning-bold, var(--fb-warning-bold));
+  --br-warning-subtle: var(--ds-background-warning, var(--fb-warning-subtle));
+  --br-success: var(--ds-text-success, var(--fb-success));
+  --br-success-bold: var(--ds-background-success-bold, var(--fb-success-bold));
+  --br-success-subtle: var(--ds-background-success, var(--fb-success-subtle));
+  --br-discovery: var(--ds-text-discovery, var(--fb-discovery));
+  --br-discovery-subtle: var(--ds-background-discovery, var(--fb-discovery-subtle));
+  --br-info: var(--ds-text-information, var(--fb-info));
+  --br-info-subtle: var(--ds-background-information, var(--fb-info-subtle));
+  --br-blanket: var(--ds-blanket, var(--fb-blanket));
+  --br-shadow-raised: var(--ds-shadow-raised, var(--fb-shadow-raised));
+  --br-shadow-overlay: var(--ds-shadow-overlay, var(--fb-shadow-overlay));
+
+  /* Type. Inter is bundled as a file (no remote font); the host font token and the system stack follow. */
+  --br-font: 'Inter Variable', var(--ds-font-family-body, ui-sans-serif), -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
+  --br-font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Segoe UI Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  --br-text-xs: 0.6875rem; /* 11 */
+  --br-text-sm: 0.75rem; /* 12 */
+  --br-text-md: 0.8125rem; /* 13 */
+  --br-text-base: 0.875rem; /* 14 */
+  --br-text-lg: 1rem; /* 16 */
+  --br-text-xl: 1.25rem; /* 20 */
+  --br-text-2xl: 1.75rem; /* 28 */
+  --br-text-3xl: 2.5rem; /* 40 */
+
+  --br-space-1: 4px;
+  --br-space-2: 8px;
+  --br-space-3: 12px;
+  --br-space-4: 16px;
+  --br-space-5: 20px;
+  --br-space-6: 24px;
+  --br-space-8: 32px;
+
+  --br-radius-sm: 4px;
+  --br-radius: 6px;
+  --br-radius-lg: 10px;
+  --br-radius-xl: 14px;
+  --br-radius-full: 999px;
+
+  --br-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --br-duration: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --br-duration: 0ms;
+  }
+}
